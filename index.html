@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For Canniiii 💖</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Quicksand:wght@500&display=swap" rel="stylesheet">
+    <style>
+        body { 
+            margin: 0; height: 100vh; display: flex; justify-content: center; align-items: center; 
+            background: #ffdef2; font-family: 'Quicksand', sans-serif; overflow: hidden; 
+        }
+
+        #overlay {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: radial-gradient(circle, #fff0f6 0%, #ffc1e3 100%);
+            display: flex; flex-direction: column; justify-content: center; align-items: center; z-index: 1000;
+            transition: 1s ease;
+        }
+        
+        .heart-box {
+            width: 100px; height: 100px; background-color: #ff4d6d; position: relative;
+            transform: rotate(-45deg); box-shadow: 0 10px 30px rgba(255, 77, 109, 0.5);
+            cursor: pointer; animation: pulse 1.5s infinite;
+        }
+        .heart-box:before, .heart-box:after { content: ""; width: 100px; height: 100px; background-color: #ff4d6d; border-radius: 50%; position: absolute; }
+        .heart-box:before { top: -50px; left: 0; }
+        .heart-box:after { left: 50px; top: 0; }
+        @keyframes pulse { 0% { transform: rotate(-45deg) scale(1); } 50% { transform: rotate(-45deg) scale(1.1); } 100% { transform: rotate(-45deg) scale(1); } }
+
+        .container { 
+            text-align: center; background: rgba(255, 255, 255, 0.95); 
+            padding: 25px; border-radius: 40px; box-shadow: 0 20px 50px rgba(255, 77, 109, 0.3); 
+            width: 85%; max-width: 380px; z-index: 10; display: none;
+        }
+
+        .media-box { width: 240px; height: 240px; margin: 0 auto 15px; border-radius: 20px; overflow: hidden; border: 4px solid #ff80ab; }
+        img, video { width: 100%; height: 100%; object-fit: cover; }
+
+        h1 { font-family: 'Dancing Script', cursive; font-size: 28px; color: #d81b60; margin: 10px 0; }
+        
+        /* বাটনগুলোকে নিচে রাখার জন্য স্টাইল */
+        .buttons { 
+            display: flex; flex-direction: column; /* নিচে নিচে রাখার জন্য */
+            justify-content: center; align-items: center; 
+            gap: 15px; min-height: 150px; margin-top: 10px;
+        }
+        
+        button { padding: 12px 25px; border: none; border-radius: 50px; cursor: pointer; font-weight: bold; transition: 0.3s; width: fit-content; }
+        #yesBtn { background: linear-gradient(45deg, #ff4d6d, #ff80ab); color: white; z-index: 11; }
+        #noBtn { background: #eee; color: #888; }
+
+        .special-link {
+            display: inline-block; margin-top: 15px; font-size: 14px; color: #ff4d6d;
+            text-decoration: underline; cursor: pointer; font-weight: bold;
+        }
+
+        .fp-page { display: none; text-align: center; }
+        .fp-img { width: 180px; cursor: pointer; animation: glow 2s infinite; }
+        @keyframes glow { 0%, 100% { filter: drop-shadow(0 0 5px #ff4d6d); } 50% { filter: drop-shadow(0 0 20px #ff4d6d); } }
+
+        .last-page-text { font-family: 'Dancing Script', cursive; font-size: 20px; color: #d81b60; line-height: 1.4; }
+        .bg-heart { position: absolute; color: rgba(255, 105, 180, 0.3); animation: float 6s ease-in infinite; z-index: 1; pointer-events: none; }
+        @keyframes float { 0% { transform: translateY(100vh) scale(0); opacity: 1; } 100% { transform: translateY(-10vh) scale(1.5); opacity: 0; } }
+    </style>
+</head>
+<body>
+
+    <div id="overlay" onclick="openHeart()">
+        <div class="heart-box"></div>
+        <div class="tap-text" style="margin-top:80px; color:#ad1457; font-weight:bold;">A Special Gift for Canniiii 💖<br>Tap to Open</div>
+    </div>
+
+    <audio id="bgMusic" loop>
+        <source src="music.mp3" type="audio/mpeg">
+    </audio>
+    
+    <audio id="clickSound">
+        <source src="click.mp3" type="audio/mpeg">
+    </audio>
+
+    <div class="container" id="mainContainer">
+        <div id="proposalContent">
+            <div class="media-box" id="mediaDisplay">
+                <video id="mainVideo" loop playsinline>
+                    <source src="video_start.mp4" type="video/mp4">
+                </video>
+            </div>
+            <h1>Will you be my Valentine, Canniiii? 💖</h1>
+            <div class="buttons">
+                <button id="yesBtn" onclick="handleYes()">Yes</button>
+                <button id="noBtn" onclick="handleNo()">No</button>
+            </div>
+        </div>
+
+        <div id="fingerprintPage" class="fp-page">
+            <img src="fingerprint.png" class="fp-img" onclick="showFinalMessage()">
+            <p style="color: #d81b60; font-weight: bold; margin-top: 20px;">Place your finger here to unlock your message...</p>
+        </div>
+
+        <div id="finalPage" class="fp-page">
+            <img src="final_pic.jpg" style="width: 100%; border-radius: 15px; margin-bottom: 15px;">
+            <div class="last-page-text">
+                “I want to spend my whole life with you and keep you as my queen.” 👸<br><br>
+                I love youu soo much ✨<br><br>
+                <span style="font-size: 24px; font-weight: bold;">Happy valentine day sweetheart ♥️</span>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function openHeart() {
+            document.getElementById('bgMusic').play();
+            document.getElementById('mainVideo').play();
+            document.getElementById('overlay').style.display = 'none';
+            document.getElementById('mainContainer').style.display = 'block';
+        }
+
+        function createBgHearts() {
+            const heart = document.createElement('div');
+            heart.classList.add('bg-heart');
+            heart.innerHTML = '❤️';
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.fontSize = Math.random() * 20 + 10 + 'px';
+            document.body.appendChild(heart);
+            setTimeout(() => heart.remove(), 6000);
+        }
+        setInterval(createBgHearts, 400);
+
+        let noCount = 0;
+        const noTexts = ["No", "Are you sure? 🥺", "Think again! 🙄", "Pllleeease? 🙏", "Don't do this! 💔"];
+
+        function handleNo() {
+            noCount++;
+            const yesBtn = document.getElementById('yesBtn');
+            const noBtn = document.getElementById('noBtn');
+            const mediaDisplay = document.getElementById('mediaDisplay');
+            
+            // টেক্সট পরিবর্তন
+            if (noCount < noTexts.length) {
+                noBtn.innerText = noTexts[noCount];
+            } else {
+                noBtn.innerText = "Okay... 😢";
+            }
+
+            // ভিডিও বা ছবি পরিবর্তন
+            if (noCount === 1) mediaDisplay.innerHTML = `<video autoplay loop playsinline><source src="video2.mp4" type="video/mp4"></video>`;
+            else if (noCount === 2) mediaDisplay.innerHTML = `<img src="cat.jpg3">`;
+            
+            // Yes বাটন বড় করা
+            let currentSize = parseFloat(window.getComputedStyle(yesBtn).fontSize);
+            yesBtn.style.fontSize = (currentSize + 20) + "px";
+            yesBtn.style.padding = (currentSize / 1.2) + "px " + (currentSize * 1.5) + "px";
+        }
+
+        function handleYes() {
+            const content = document.getElementById('proposalContent');
+            content.innerHTML = `
+                <h1>I knew it, Canniiii ❤️</h1>
+                <div class="media-box">
+                    <video autoplay loop playsinline>
+                        <source src="kiss.mp4" type="video/mp4">
+                    </video>
+                </div>
+                <div class="special-link" onclick="goToFingerprint()">Click here for a Special Message</div>
+            `;
+        }
+
+        function goToFingerprint() {
+            document.getElementById('proposalContent').style.display = 'none';
+            document.getElementById('fingerprintPage').style.display = 'block';
+        }
+
+        function showFinalMessage() {
+            // ক্লিক সাউন্ড প্লে হবে
+            document.getElementById('clickSound').play();
+            
+            document.getElementById('fingerprintPage').style.display = 'none';
+            document.getElementById('finalPage').style.display = 'block';
+            
+            for (let i = 0; i < 50; i++) {
+                setTimeout(createBgHearts, i * 100);
+            }
+        }
+    </script>
+</body>
+</html>
